@@ -298,6 +298,7 @@ main { padding-top: 34px; padding-bottom: 56px; }
 
 .site-footer { border-top: 1px solid var(--border); background: var(--surface); padding: 26px 0; font-size: 0.88rem; }
 .site-footer p { margin: 0 0 6px; }
+.recipe-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; margin-bottom: 18px; background: var(--surface-soft); }
 [hidden] { display: none !important; }
 
 @media (max-width: 760px) {
