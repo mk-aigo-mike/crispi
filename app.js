@@ -57,5 +57,18 @@
 
   if (resetBtn) resetBtn.addEventListener("click", resetAll);
   if (emptyReset) emptyReset.addEventListener("click", resetAll);
+
+  // Jei nuoroda veda į šiuo metu filtro paslėptą receptą, filtrai nuimami, kad receptas būtų matomas.
+  function revealHashTarget() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    const card = cards.find((c) => c.id === id);
+    if (card && card.hidden) {
+      resetAll();
+      card.scrollIntoView();
+    }
+  }
+  window.addEventListener("hashchange", revealHashTarget);
+
   applyFilters();
 })();

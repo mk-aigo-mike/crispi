@@ -307,3 +307,103 @@ main { padding-top: 34px; padding-bottom: 56px; }
   .recipe-cols { grid-template-columns: 1fr; gap: 18px; }
   .filter-label { min-width: auto; width: 100%; }
 }
+
+/* Nuotraukų plytelių tinklelis (pakeičia numeruotą sąrašą) */
+.recipes-section { margin-bottom: 42px; }
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
+  scroll-margin-top: 12px;
+}
+.photo-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+.photo-tile:hover { border-color: var(--pine); transform: translateY(-1px); }
+.photo-tile:focus-visible, .back-link:focus-visible, .pill:focus-visible, .btn-primary:focus-visible, .btn-ghost:focus-visible, .link-btn:focus-visible {
+  outline: 3px solid #c59b43;
+  outline-offset: 2px;
+}
+.tile-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--surface-soft); }
+.tile-body { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px 10px; flex: 1; }
+.tile-title { font-weight: 700; font-size: 0.92rem; line-height: 1.3; color: var(--pine); overflow-wrap: anywhere; }
+.tile-title .toc-num { margin-right: 2px; }
+.tile-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 6px; margin-top: auto; }
+.tile-time { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+.photo-tile .badge { font-size: 0.74rem; padding: 2px 8px; }
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 14px;
+  margin: 0 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--pine);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.back-link:hover { border-color: var(--pine); }
+
+.recipe-card { scroll-margin-top: 12px; }
+
+@media (min-width: 640px) {
+  .photo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+}
+@media (min-width: 960px) {
+  .photo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  .hero { padding: 20px 0 18px; }
+  .hero .eyebrow { font-size: 0.74rem; margin-bottom: 6px; }
+  .hero h1 { font-size: 1.45rem; margin-bottom: 12px; }
+  .hero .lead { display: none; }
+  .hero-nav .btn-ghost { display: none; }
+  .hero-nav .btn-primary { min-height: 44px; display: inline-flex; align-items: center; }
+  main { padding-top: 18px; }
+  .recipes-section .section-head { margin-bottom: 10px; }
+  .recipes-section .section-hint { display: none; }
+
+  .filters-box { padding: 10px; gap: 8px; margin-bottom: 12px; }
+  .filter-group { flex-wrap: nowrap; align-items: center; gap: 8px; }
+  .filter-label {
+    width: auto;
+    min-width: 0;
+    flex: 0 0 auto;
+    font-size: 0.72rem;
+    writing-mode: horizontal-tb;
+  }
+  .filter-pills {
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 4px;
+    margin: -4px 0;
+    scroll-padding-inline: 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .filter-pills::-webkit-scrollbar { display: none; }
+  .pill { flex: 0 0 auto; min-height: 44px; padding: 8px 14px; white-space: nowrap; }
+  .filter-status { padding-top: 6px; font-size: 0.84rem; }
+  .link-btn { min-height: 44px; padding: 0 6px; }
+  .photo-grid { margin-bottom: 22px; }
+}
